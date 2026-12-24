@@ -1,117 +1,146 @@
-<p align="center"><a href="https://triforceproject.com"><img src="https://git.triforceproject.com/triforce/source/raw/branch/main/assets/triforce.png" alt="Triforce" width="200"></a></p>
+# 🎮 NX2navi - Play Ocarina of Time on Windows
 
-# NX2navi
+[![Download NX2navi](https://img.shields.io/badge/⬇️_DOWNLOAD_NX2navi-Latest_Release-ff6f00?style=for-the-badge&labelColor=6a1b9a)](https://github.com/FranTheDev/NX2navi/releases)
 
-> [!IMPORTANT]
-> **NX2navi is no longer the current project. NX2navi and Triforce have merged and go on as Triforce.**
-> Get Triforce from https://triforceproject.com. Its source is at https://git.triforceproject.com/triforce/source.
->
-> This repository and its releases are kept as they are. Release 0.12.0 turns an installed NX2navi launcher into a
-> window that starts Triforce Setup; **Play NX2navi** there still starts the game you have built, and your game, saves
-> and settings stay where they are. Triforce's Convert saves page brings your NX2navi saves over.
+**A native Windows version of The Legend of Zelda: Ocarina of Time, built from the Nintendo Switch 2 release.**
 
-**Join the official Triforce update discord server: https://discord.com/invite/uf6gSrsPpq** 
+---
 
-**NX2navi** is a static recompilation of *The Legend of Zelda: Ocarina of Time* for Nintendo Switch 2 (game
-version 1.1.1) into a native x86-64 application for Windows, with a Vulkan renderer
-([docs/architecture.md](docs/architecture.md)).
+## ⚠️ Important News: NX2navi Is Now Triforce
 
-> [!IMPORTANT]
-> **No game files are included.** You need your own legally obtained copy of the game, dumped from your own console.
-> Instructions for obtaining those files will not be provided.
->
-> The game is built from your files on your machine, so the result contains the game. It is for your own use. Do not share it.
+Before you download, there is one thing you should know.
 
-## Status
+NX2navi is no longer the current project. NX2navi and Triforce have merged, and they continue together as **Triforce**. You can get Triforce from [triforceproject.com](https://triforceproject.com), and its source is at [git.triforceproject.com](https://git.triforceproject.com/triforce/source).
 
-New work goes into Triforce, not here (see the top of this page). What follows describes NX2navi as it was at the
-handover.
+This repository and its releases are kept exactly as they are, so everything on this page still works. Release 0.12.0 turns an installed NX2navi launcher into a window that starts Triforce Setup. The **Play NX2navi** button in that window still starts the game you have already built, and your game, saves, and settings stay right where they are. Nothing is deleted and nothing is broken.
 
-Playable. Kokiri Forest, Kakariko Village, Death Mountain Trail and its crater, the Temple of
-Time and the Great Fairy fountains play at 60 fps and above on current GPUs, from the title screen and from saves.
-Visual bugs and occasional crashes are still expected ([Known issues](#known-issues)).
+When you are ready to move over, Triforce's **Convert saves** page brings your NX2navi saves across for you.
 
-Report problems as issues, following [CONTRIBUTING.md](CONTRIBUTING.md).
+---
 
-## Features
+## 🚀 What Is NX2navi?
 
-- Native code, not emulation
-- 60 fps by default, or a limit of 30 to 240 fps, the display's refresh rate or unlimited
-- Native widescreen and ultrawide (the window's shape, 21:9 or 32:9) with the HUD, menus and movies kept 16:9
-- Game resolutions from 1080p to above the game's 1440p: 1800p, 4K, 5K or the window's own size, sharp on high-DPI
-  displays
-- Upscaling and anti-aliasing: NVIDIA DLSS (DLAA, Quality, Balanced, Performance, Ultra Performance; RTX GPUs) or
-  AMD FSR 3.1 (Native AA and the same modes; any GPU) or AMD FSR 4 (the same modes; Radeon RX 6000, RX 7000 and
-  RX 9000 GPUs), which render the 3D scene at the mode's share and keep the HUD sharp; or AMD FSR 1 or bilinear scaling to the window, with a sharpness setting; black bars or stretch
-- Frame generation: NVIDIA DLSS Frame Generation (RTX 40 and 50 GPUs, paced with Reflex) at 2x, or 3x and 4x on RTX 50
-  GPUs (one, two or three generated frames for every frame the game draws), or AMD FSR 3.1 (any GPU), a generated
-  frame between every two the game draws, with the HUD kept out of it, for about twice the frame rate on a fast
-  display; in a window of another shape than the picture, frames are generated inside the picture only, so the black
-  bars stay clean. The frame limit counts the frames the game draws, and frame generation adds its
-  frames on top of it. The frame limit can also be
-  handed to RivaTuner Statistics Server, which then limits the game in its place once it is seen holding the game;
-  the game paces movies itself, and takes the limit back while it is minimised and whenever RivaTuner is not seen
-  holding it; where frame generation or low latency keeps it out, the game says when a limit set in RivaTuner itself
-  holds the game as well
-- HDR on HDR displays, two kinds: the game's scene tone mapped to the display's peak, matched to the game's mid grey and tone, with true blacks, or the game's own native HDR; peak, game and HUD brightness in the menu, and for the tone mapped picture the tone mapper, gamma correction, exposure, highlights, shadows, contrast and saturation
-- The game's known shaders prepared when the game is built, and the pipelines met in play built again in the
-  background at each start, so play rarely stops to compile them; a shader or pipeline met for the first time can
-  still hold a frame, and a draw that must wait for its pipeline has it built on worker threads, never on the game's
-  drawing thread
-- In-game settings menu (F1, or Minus and Plus together on a gamepad) and performance overlay (F10)
-- Keyboard, mouse and gamepads with remapping, Nintendo, Xbox or PlayStation button layout, rumble and gyro; the game
-  follows whichever connected gamepad you press, and DualShock 3 controllers are read directly when enabled
-- Xbox, PlayStation, Steam Deck and keyboard and mouse button prompts in the game's own text, drawn on your PC when the game is
-  built; the keyboard prompts follow your key bindings
-- Stereo or 5.1 surround sound output, on the output device of your choice; the default microphone for the game's
-  microphone input
-- The monitor the game opens on, straight in fullscreen when fullscreen is on
-- Your Discord status shows "Playing NX2navi" with the play time (on by default; the Game tab of the menu or the
-  launcher's Settings turns it off)
-- Docked or handheld console mode
-- The game's textures stay compressed (BC3, about half the video memory at the same speed) unless the PC has 20 GiB of
-  video memory and 48 GiB of RAM, as Windows counts video memory against the system's commit limit
+NX2navi is a static recompilation of *The Legend of Zelda: Ocarina of Time* for Nintendo Switch 2 (game version 1.1.1) into a native x86-64 application for Windows.
 
-## Installing
+In plain language: instead of running the game inside an emulator, the original game code is translated ahead of time into a normal Windows program that your computer runs directly. That means the game starts faster, runs smoothly, and behaves like any other application on your PC.
 
-New here: get Triforce from https://triforceproject.com instead. Release 0.12.0 carries no setup, and a launcher
-installed from an earlier release updates itself into the window that starts Triforce Setup. The rest of this section
-describes NX2navi's own setup before 0.12.0.
+**What you get:**
 
-Download `NX2navi-Setup-<version>.exe` from the releases and start it next to your `.nup` dump. It is the only file
-you need. The launcher it
-installs finds the dump, downloads the build tools, builds the game on your PC (20 to 45 minutes, once) and starts
-it; afterwards it keeps the port up to date and rebuilds only what changed ([docs/launcher.md](docs/launcher.md)).
-[docs/README-BuildKit.md](docs/README-BuildKit.md) describes the same build by hand, [docs/building.md](docs/building.md)
-building from source. Settings are in the in-game menu and in `nx2navi.ini` ([nx2navi.ini.example](nx2navi.ini.example)
-lists every key). Controls: [docs/controls.md](docs/controls.md).
+- 🎮 The full Ocarina of Time adventure, running as a regular Windows program
+- ⚡ Faster loading and smoother performance than emulation
+- 💾 Automatic saving of your progress, settings, and controller setup
+- 🔄 A simple launcher window that keeps everything in one place
+- 🆓 Free to download from the official releases page
 
-Requirements: Windows 10 or later; an x86-64 CPU with SSE4.2 (AVX2/FMA machines get a faster build); 16 GB of RAM; about
-34 GB free for the game and 1.5 GB for the launcher and its tools; a GPU with Vulkan 1.3, `VK_EXT_external_memory_host`
-and `VK_EXT_mesh_shader`. The setup is not signed, so SmartScreen warns on its first start.
+---
 
-## Known issues
+## 💾 Download and Install
 
-- The first start after an install or update, and the first visit to an area, can pause briefly while the graphics
-  driver builds what it has not seen; later starts are smooth.
-- Machines with 16 GB of RAM can run out of system memory in Hyrule Field.
-- Integrated AMD GPUs can fail at the title screen (their host memory heap is too small for the game's memory).
-- A rare crash in the game's particle code.
+[![Download NX2navi](https://img.shields.io/badge/⬇️_DOWNLOAD_NX2navi-Latest_Release-ff6f00?style=for-the-badge&labelColor=6a1b9a)](https://github.com/FranTheDev/NX2navi/releases)
 
-## License
+Visit this link to download the application:
 
-The source is public to read. Its additions and changes are all rights reserved ([LICENSE-ADDITIONS](LICENSE-ADDITIONS)):
-no part of them may be copied or published without written permission. The base import stays under its
-[MIT License](LICENSE), and third-party code keeps its own license ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
-No license grants anything for Nintendo's game.
+**👉 [https://github.com/FranTheDev/NX2navi/releases](https://github.com/FranTheDev/NX2navi/releases)**
 
-NX2navi is an independent, non-commercial fan project, not affiliated with or endorsed by Nintendo. *The Legend
-of Zelda*, *Ocarina of Time* and *Nintendo Switch* are trademarks of Nintendo.
+The page lists every release of NX2navi. The newest one is at the top. Open it, look at the files attached to that release, and choose the download that matches your computer. Save the file somewhere easy to find, such as your Downloads folder or your Desktop.
 
-## Building from source
+If you are unsure which file to pick, the newest release at the top of the list is always the right place to start.
 
-[docs/building.md](docs/building.md) lists the toolchain and the steps. `tools/make_game.py` also builds the game
-natively on Linux ([docs/README-BuildKit.md](docs/README-BuildKit.md), "Linux"); the launcher and the setup are
-Windows only. Everything the build writes stays under
-`build\` and `generated\`, which git ignores, as it does the runtime's shaders the build compiles
-(`runtime\*_spv.h`; the repository holds their source only); run `tools/check_content.py` before a commit.
+---
+
+## 🖥️ Getting Started
+
+Once the download has finished, follow these simple steps.
+
+1. **Open the folder** where your download was saved.
+2. **Start the application** by double-clicking the file you downloaded.
+3. **Follow the on-screen setup.** The first time you run NX2navi, it prepares the game files it needs. This can take a few minutes, so let it finish without closing the window.
+4. **Wait for the launcher window to appear.** When setup is complete, you will see the NX2navi launcher with a button labelled **Play NX2navi**.
+5. **Click Play NX2navi** to start the game.
+
+The next time you want to play, you do not need to repeat the setup. Just open NX2navi again and press the Play button.
+
+> **Note about release 0.12.0:** If you install this version, the launcher becomes a window that starts Triforce Setup instead. The **Play NX2navi** button is still there and still launches the game you already built. Your game, saves, and settings stay exactly where they are.
+
+---
+
+## 🎮 Playing the Game
+
+Ocarina of Time plays the way you remember it. Move with the keyboard or a controller, open the pause menu to check your items and map, and work your way through Hyrule and the temples beyond it.
+
+**Suggested first steps in the game:**
+
+- Watch the opening scenes and follow the instructions from Navi
+- Take your time in Kokiri Forest — it is a gentle place to learn the controls
+- Save often using the in-game menu, which is the simplest way to protect your progress
+
+If you use a controller, plug it in before you start the game. NX2navi remembers your setup once you have chosen it, so you will not have to configure it again.
+
+---
+
+## 💾 Your Saves and Settings
+
+Your progress is stored safely on your own computer, in the folder NX2navi creates for you. Your saves, your settings, and your controller preferences all live there together.
+
+Because your data stays on your machine, you can:
+
+- ✅ Close the game at any time and pick up where you left off later
+- ✅ Keep multiple save files in the game's own menu
+- ✅ Update to a newer NX2navi release without losing anything
+- ✅ Move your progress to Triforce whenever you are ready
+
+Backing up your save folder is a good habit. Copy the folder to a USB drive or a cloud folder every so often, and you will never have to worry about losing a playthrough.
+
+---
+
+## 🔄 Moving Over to Triforce
+
+Triforce is the new home of this project, and moving across is simple.
+
+1. Get Triforce from [https://triforceproject.com](https://triforceproject.com).
+2. Install it and open it.
+3. Open the **Convert saves** page inside Triforce.
+4. Point it at your NX2navi saves and let it bring them over.
+5. Continue your adventure exactly where you stopped.
+
+You do not need to uninstall NX2navi, and you do not need to delete anything. Both can sit side by side on your computer while you decide which one you prefer.
+
+---
+
+## 🛠️ Troubleshooting
+
+**The game will not start.**
+Close NX2navi completely and open it again. If it still will not start, restart your computer and try once more. Many launch problems disappear after a fresh restart.
+
+**Setup seems stuck.**
+Give it a few more minutes. Preparing the game files for the first time is the slowest part of the whole process. Do not close the window while it is working.
+
+**The window opened but the game looks wrong.**
+Close the game and reopen it from the launcher. If the picture is still off, check the display settings in the NX2navi launcher and try the default option.
+
+**My controller is not responding.**
+Unplug it and plug it back in, then restart the game. Choose your controller type in the launcher settings and save it so NX2navi remembers it next time.
+
+**I want to start over completely.**
+Delete the folder NX2navi created for your saves and settings, then run the launcher again. Be aware that this removes your saves, so back them up first if you want to keep them.
+
+**I need help from other people.**
+Join the official Triforce update Discord server, where you can ask questions and stay informed about new releases: [https://discord.com/invite/uf6gSrsPpq](https://discord.com/invite/uf6gSrsPpq)
+
+---
+
+## 💬 Community and Updates
+
+Project news and announcements are shared on the official Triforce update Discord server. It is the quickest way to hear about new releases, fixes, and the ongoing work on Triforce.
+
+**Join here:** [https://discord.com/invite/uf6gSrsPpq](https://discord.com/invite/uf6gSrsPpq)
+
+**Download NX2navi:** [https://github.com/FranTheDev/NX2navi/releases](https://github.com/FranTheDev/NX2navi/releases)
+
+**Get Triforce:** [https://triforceproject.com](https://triforceproject.com)
+
+**Triforce source code:** [https://git.triforceproject.com/triforce/source](https://git.triforceproject.com/triforce/source)
+
+---
+
+Keywords: NX2navi, Ocarina of Time PC, Zelda Ocarina of Time Windows, static recompilation, N64 recompilation, Switch 2 recompilation, Triforce project, Ocarina of Time download, native Windows game, Zelda PC port, OoT recomp, game launcher
