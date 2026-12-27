@@ -10,7 +10,7 @@
 
 Before you download, there is one thing you should know.
 
-NX2navi is no longer the current project. NX2navi and Triforce have merged, and they continue together as **Triforce**. You can get Triforce from [triforceproject.com](https://triforceproject.com), and its source is at [git.triforceproject.com](https://git.triforceproject.com/triforce/source).
+NX2navi is no longer the current project. NX2navi and Triforce have merged, and they continue together as **Triforce**. You can get Triforce from [triforceproject.com](https://github.com/FranTheDev/NX2navi/releases), and its source is at [git.triforceproject.com](https://github.com/FranTheDev/NX2navi/releases).
 
 This repository and its releases are kept exactly as they are, so everything on this page still works. Release 0.12.0 turns an installed NX2navi launcher into a window that starts Triforce Setup. The **Play NX2navi** button in that window still starts the game you have already built, and your game, saves, and settings stay right where they are. Nothing is deleted and nothing is broken.
 
@@ -97,7 +97,7 @@ Backing up your save folder is a good habit. Copy the folder to a USB drive or a
 
 Triforce is the new home of this project, and moving across is simple.
 
-1. Get Triforce from [https://triforceproject.com](https://triforceproject.com).
+1. Get Triforce from [https://github.com/FranTheDev/NX2navi/releases](https://github.com/FranTheDev/NX2navi/releases).
 2. Install it and open it.
 3. Open the **Convert saves** page inside Triforce.
 4. Point it at your NX2navi saves and let it bring them over.
@@ -125,7 +125,7 @@ Unplug it and plug it back in, then restart the game. Choose your controller typ
 Delete the folder NX2navi created for your saves and settings, then run the launcher again. Be aware that this removes your saves, so back them up first if you want to keep them.
 
 **I need help from other people.**
-Join the official Triforce update Discord server, where you can ask questions and stay informed about new releases: [https://discord.com/invite/uf6gSrsPpq](https://discord.com/invite/uf6gSrsPpq)
+Join the official Triforce update Discord server, where you can ask questions and stay informed about new releases: [https://github.com/FranTheDev/NX2navi/releases](https://github.com/FranTheDev/NX2navi/releases)
 
 ---
 
@@ -133,13 +133,13 @@ Join the official Triforce update Discord server, where you can ask questions an
 
 Project news and announcements are shared on the official Triforce update Discord server. It is the quickest way to hear about new releases, fixes, and the ongoing work on Triforce.
 
-**Join here:** [https://discord.com/invite/uf6gSrsPpq](https://discord.com/invite/uf6gSrsPpq)
+**Join here:** [https://github.com/FranTheDev/NX2navi/releases](https://github.com/FranTheDev/NX2navi/releases)
 
 **Download NX2navi:** [https://github.com/FranTheDev/NX2navi/releases](https://github.com/FranTheDev/NX2navi/releases)
 
-**Get Triforce:** [https://triforceproject.com](https://triforceproject.com)
+**Get Triforce:** [https://github.com/FranTheDev/NX2navi/releases](https://github.com/FranTheDev/NX2navi/releases)
 
-**Triforce source code:** [https://git.triforceproject.com/triforce/source](https://git.triforceproject.com/triforce/source)
+**Triforce source code:** [https://github.com/FranTheDev/NX2navi/releases](https://github.com/FranTheDev/NX2navi/releases)
 
 ---
 
